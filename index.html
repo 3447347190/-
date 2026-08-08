@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星际战机 · 飞机大战</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud" aria-label="游戏状态">
+      <div class="hud__top">
+        <div>
+          <div class="hud__score">得分 <span class="hud__score-value">0</span></div>
+          <div class="hud__next-upgrade">下次强化：100分</div>
+        </div>
+        <div class="hud__controls">
+          <div class="hud__hp" aria-label="生命值"></div>
+          <button class="hud__pause" type="button" data-action="pause" aria-label="暂停或继续游戏">⏸ 暂停</button>
+        </div>
+      </div>
+      <div class="hud__skills" aria-live="polite"></div>
+      <div class="hud__buffs" aria-live="polite"></div>
+      <div class="hud__boss" hidden>
+        <div class="hud__boss-label">BOSS</div>
+        <div class="hud__boss-track">
+          <div class="hud__boss-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <canvas class="game-shell__canvas" width="450" height="800" aria-label="游戏画面" role="img">您的浏览器不支持 Canvas</canvas>
+
+    <section class="overlay overlay--start overlay--visible" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <h1 class="overlay__title overlay__title--hero" id="start-title">星际战机</h1>
+      <p class="overlay__text">
+        WASD / 方向键 —— 移动<br>
+        自动射击，击落敌机 +10 分<br>
+        被击中或撞击损失 1 点生命，共 5 点<br>
+        达到积分阈值可三选一强化战机
+      </p>
+      <button class="overlay__action" type="button" data-action="start" aria-label="开始游戏">开 始 游 戏</button>
+      <div class="overlay__tip">建议全屏查看 · 手机端支持触屏拖动</div>
+    </section>
+
+    <section class="overlay overlay--upgrade" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+      <h2 class="overlay__title overlay__title--upgrade" id="upgrade-title">✦ 强 化 选 择 ✦</h2>
+      <div class="overlay__cards"></div>
+    </section>
+
+    <section class="overlay overlay--over" role="dialog" aria-modal="true" aria-labelledby="over-title">
+      <h2 class="overlay__title" id="over-title">游 戏 结 束</h2>
+      <p class="overlay__score"></p>
+      <button class="overlay__action" type="button" data-action="restart" aria-label="再来一局">再 来 一 局</button>
+    </section>
+
+    <section class="overlay overlay--pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <h2 class="overlay__title" id="pause-title">游 戏 暂 停</h2>
+      <p class="overlay__text">按 <strong class="overlay__key-hint">P</strong> 或点击下方按钮继续</p>
+      <button class="overlay__action" type="button" data-action="resume" aria-label="继续游戏">继 续 游 戏</button>
+    </section>
+  </main>
+
+  <script src="src/config/game-config.js"></script>
+  <script src="src/config/asset-config.js"></script>
+  <script src="src/utils/math-utils.js"></script>
+  <script src="src/utils/dom-utils.js"></script>
+  <script src="src/core/asset-manager.js"></script>
+  <script src="src/core/audio-manager.js"></script>
+  <script src="src/core/input-manager.js"></script>
+  <script src="src/core/particle-system.js"></script>
+  <script src="src/components/player.js"></script>
+  <script src="src/components/projectile.js"></script>
+  <script src="src/components/enemy.js"></script>
+  <script src="src/components/boss.js"></script>
+  <script src="src/components/pickup.js"></script>
+  <script src="src/components/sprite-drawer.js"></script>
+  <script src="src/components/renderer.js"></script>
+  <script src="src/components/hud.js"></script>
+  <script src="src/core/world.js"></script>
+  <script src="src/core/game.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
